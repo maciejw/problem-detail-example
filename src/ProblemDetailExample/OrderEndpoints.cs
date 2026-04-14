@@ -34,7 +34,6 @@ public static class OrderEndpoints
             .WithName("CreateOrder")
             .WithSummary("Creates an order.")
             .WithDescription("Returns either validation or business-rule domain errors as RFC 7807 ProblemDetails with status 422.")
-            .Produces<OrderCreatedResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
             .ProducesDomainErrors(
                 typeof(ValidationErrorProblemDetails),
