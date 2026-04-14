@@ -20,6 +20,7 @@ builder.Services.AddOpenApi("domain-errors", options =>
 
 var app = builder.Build();
 
+app.UseMiddleware<ProblemDetailsExceptionMiddleware>();
 app.MapOpenApi();
 app.MapControllers();
 app.MapOrderEndpoints();

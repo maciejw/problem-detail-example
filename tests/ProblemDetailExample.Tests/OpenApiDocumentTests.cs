@@ -21,6 +21,7 @@ public sealed class OpenApiDocumentTests : IClassFixture<WebApplicationFactory<P
 
         AssertBaseProblemDetailsSchema(document.RootElement, "/orders");
         AssertBaseProblemDetailsSchema(document.RootElement, "/api/controller-orders");
+        AssertBaseProblemDetailsSchema(document.RootElement, "/api/controller-orders/throwing");
 
         var componentSchemas = document.RootElement
             .GetProperty("components")
@@ -37,6 +38,7 @@ public sealed class OpenApiDocumentTests : IClassFixture<WebApplicationFactory<P
 
         AssertDomainErrorsSchema(document.RootElement, "/orders");
         AssertDomainErrorsSchema(document.RootElement, "/api/controller-orders");
+        AssertDomainErrorsSchema(document.RootElement, "/api/controller-orders/throwing");
 
         var componentSchemas = document.RootElement
             .GetProperty("components")

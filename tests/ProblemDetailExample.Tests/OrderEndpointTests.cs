@@ -21,6 +21,7 @@ public sealed class OrderEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Theory]
     [InlineData("/orders")]
     [InlineData("/api/controller-orders")]
+    [InlineData("/api/controller-orders/throwing")]
     public async Task PostOrders_WithValidationErrors_ReturnsValidationProblemDetails(string path)
     {
         var cancellationToken = TestContext.Current.CancellationToken;
@@ -45,6 +46,7 @@ public sealed class OrderEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Theory]
     [InlineData("/orders")]
     [InlineData("/api/controller-orders")]
+    [InlineData("/api/controller-orders/throwing")]
     public async Task PostOrders_WithBusinessRuleViolation_ReturnsBusinessRuleProblemDetails(string path)
     {
         var cancellationToken = TestContext.Current.CancellationToken;
@@ -68,6 +70,7 @@ public sealed class OrderEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Theory]
     [InlineData("/orders")]
     [InlineData("/api/controller-orders")]
+    [InlineData("/api/controller-orders/throwing")]
     public async Task PostOrders_WithValidRequest_ReturnsCreatedResponse(string path)
     {
         var cancellationToken = TestContext.Current.CancellationToken;
